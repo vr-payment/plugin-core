@@ -16,6 +16,8 @@ namespace MyPlugin\ExampleInvoiceImplementation;
 
 use VRPayment\PluginCore\Examples\Common\TransactionIdLoader;
 use VRPayment\PluginCore\Sdk\WebServiceAPIV2\InvoiceGateway;
+use VRPayment\PluginCore\SharedKernel\SearchFilter;
+use VRPayment\PluginCore\SharedKernel\SearchOperator;
 use VRPayment\PluginCore\Transaction\Invoice\InvoiceSearchCriteria;
 use VRPayment\PluginCore\Transaction\Invoice\InvoiceService;
 
@@ -43,9 +45,14 @@ echo "Fetching invoice for Transaction ID: $transactionId\n";
 $invoiceService = new InvoiceService(new InvoiceGateway($sdkProvider, $logger), $logger);
 
 // SEARCH: the invoice is linked to its transaction through the completion.
+// A 'field' => value entry means equality; a SearchFilter uses its own operator.
+// Here a canceled invoice is left out.
 $criteria = new InvoiceSearchCriteria(
     limit: 1,
-    filters: ['completion.lineItemVersion.transaction.id' => $transactionId],
+    filters: [
+        'completion.lineItemVersion.transaction.id' => $transactionId,
+        new SearchFilter('state', SearchOperator::NOT_EQUALS, 'CANCELED'),
+    ],
 );
 
 try {

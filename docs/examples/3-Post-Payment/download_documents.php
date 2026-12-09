@@ -23,9 +23,11 @@ use VRPayment\PluginCore\LineItem\LineItemConsistencyService;
 use VRPayment\PluginCore\Refund\RefundService;
 use VRPayment\PluginCore\Sdk\SdkProvider;
 use VRPayment\PluginCore\Sdk\WebServiceAPIV2\DocumentGateway;
+use VRPayment\PluginCore\Sdk\WebServiceAPIV2\InvoiceGateway;
 use VRPayment\PluginCore\Sdk\WebServiceAPIV2\RefundGateway;
 use VRPayment\PluginCore\Sdk\WebServiceAPIV2\TransactionGateway;
 use VRPayment\PluginCore\Settings\Settings;
+use VRPayment\PluginCore\Transaction\Invoice\InvoiceService;
 use VRPayment\PluginCore\Transaction\TransactionService;
 use VRPayment\PluginCore\Examples\Common\TransactionIdLoader;
 
@@ -132,8 +134,9 @@ try {
     $consistencyService = new LineItemConsistencyService($settings, $logger);
     $transactionService = new TransactionService($transactionGateway, $consistencyService, $logger);
     $refundGateway = new RefundGateway($sdkProvider, $logger);
+    $invoiceService = new InvoiceService(new InvoiceGateway($sdkProvider, $logger), $logger);
 
-    $refundService = new RefundService($refundGateway, $transactionService, $logger);
+    $refundService = new RefundService($refundGateway, $transactionService, $invoiceService, $logger);
 
     // Use PluginCore RefundService to find refunds
     $refunds = $refundService->getRefunds((int)$spaceId, (int)$transactionId);

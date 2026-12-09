@@ -14,6 +14,8 @@ use VRPayment\Sdk\Model\LineItem as SdkLineItem;
 use VRPayment\Sdk\Model\TransactionInvoice as SdkTransactionInvoice;
 use VRPayment\Sdk\Model\InvoiceSearchResponse as SdkInvoiceSearchResponse;
 use VRPayment\Sdk\Service\TransactionInvoicesService as SdkTransactionInvoicesService;
+use VRPayment\PluginCore\SharedKernel\SearchFilter;
+use VRPayment\PluginCore\SharedKernel\SearchOperator;
 
 class InvoiceGatewayTest extends TestCase
 {
@@ -85,5 +87,23 @@ class InvoiceGatewayTest extends TestCase
 
         $this->assertCount(1, $result);
         $this->assertCount(1, $result->first()->lineItems);
+    }
+
+    public function testSearchForInvoicesOfATransactionThatAreNotCanceled(): void
+    {
+        $response = new SdkInvoiceSearchResponse();
+        $response->setData([$this->sdkInvoice(8)]);
+
+        $this->invoiceService->expects($this->once())
+            ->method('getPaymentTransactionsInvoicesSearch')
+            ->with(1, ['lineItems'], 1, null, 'id:DESC', 'completion.lineItemVersion.transaction.id:1234 -state:"CANCELED"')
+            ->willReturn($response);
+
+        $result = $this->gateway->search(1, new InvoiceSearchCriteria(limit: 1, filters: [
+            'completion.lineItemVersion.transaction.id' => 1234,
+            new SearchFilter('state', SearchOperator::NOT_EQUALS, 'CANCELED'),
+        ]));
+
+        $this->assertCount(1, $result);
     }
 }

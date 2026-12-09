@@ -12,6 +12,7 @@ use VRPayment\PluginCore\PaymentMethod\PaymentMethod;
 use VRPayment\PluginCore\PaymentMethod\State;
 use VRPayment\PluginCore\Sdk\SdkProvider;
 use VRPayment\PluginCore\Sdk\WebServiceAPIV2\PaymentMethodGateway;
+use VRPayment\Sdk\Model\PaymentMethod as SdkPaymentMethod;
 use VRPayment\Sdk\Model\PaymentMethodConfiguration as SdkPaymentMethodConfiguration;
 use VRPayment\Sdk\Model\CreationEntityState as SdkCreationEntityState;
 use VRPayment\Sdk\Model\PaymentMethodConfigurationSearchResponse as SdkPaymentMethodConfigurationSearchResponse;
@@ -50,6 +51,7 @@ class PaymentMethodGatewayTest extends TestCase
         $sdkConfig->setResolvedDescription(['en-US' => 'Pay significantly later']);
         $sdkConfig->setSortOrder(5);
         $sdkConfig->setResolvedImageUrl('http://image.url');
+        $sdkConfig->setPaymentMethod(new SdkPaymentMethod(['id' => 1457546097597]));
 
         // V2: getPaymentMethodConfigurationsId($id, $space)
         $this->service->expects($this->once())
@@ -68,6 +70,7 @@ class PaymentMethodGatewayTest extends TestCase
         $this->assertEquals('Pay significantly later', $result->description->localize('en-US'));
         $this->assertEquals(5, $result->sortOrder);
         $this->assertEquals('http://image.url', $result->imageUrl);
+        $this->assertSame(1457546097597, $result->paymentMethodId);
     }
 
     public function testFetchByIdThrowsExceptionIfNotFound(): void
