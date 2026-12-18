@@ -7,6 +7,8 @@ namespace VRPayment\PluginCore\Transaction\Invoice;
 use VRPayment\PluginCore\Log\DomainLoggerTrait;
 use VRPayment\PluginCore\Log\LogContext;
 use VRPayment\PluginCore\Log\LoggerInterface;
+use VRPayment\PluginCore\SharedKernel\RequestHeaderAwareInterface;
+use VRPayment\PluginCore\SharedKernel\RequestHeaderAwareTrait;
 
 /**
  * Domain-facing service for reading transaction invoices.
@@ -18,9 +20,10 @@ use VRPayment\PluginCore\Log\LoggerInterface;
  * exceptions that are already domain exceptions.
  */
 #[LogContext(domain: 'invoice')]
-class InvoiceService
+class InvoiceService implements RequestHeaderAwareInterface
 {
     use DomainLoggerTrait;
+    use RequestHeaderAwareTrait;
 
     /**
      * @param InvoiceGatewayInterface $invoiceGateway The gateway to delegate to.

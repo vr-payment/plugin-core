@@ -7,6 +7,7 @@ namespace VRPayment\PluginCore\Tests\GlobalData;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use VRPayment\PluginCore\GlobalData\Currency\Currency;
+use VRPayment\PluginCore\GlobalData\Currency\CurrencyCode;
 use VRPayment\PluginCore\GlobalData\Currency\CurrencyCollection;
 use VRPayment\PluginCore\GlobalData\Exception\GlobalDataException;
 use VRPayment\PluginCore\GlobalData\GlobalDataGatewayInterface;
@@ -86,7 +87,7 @@ class GlobalDataServiceTest extends TestCase
 
     public function testGetCurrenciesDelegatesToTheGateway(): void
     {
-        $collection = new CurrencyCollection(new Currency('CHF', 2, 'Swiss Franc', 756));
+        $collection = new CurrencyCollection(new Currency(new CurrencyCode('CHF'), 2, 'Swiss Franc', 756));
 
         $this->gateway->expects($this->once())
             ->method('getCurrencies')

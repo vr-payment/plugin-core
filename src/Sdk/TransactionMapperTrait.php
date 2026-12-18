@@ -8,6 +8,7 @@ use VRPayment\PluginCore\Address\Address;
 use VRPayment\PluginCore\Customer\CompanyDetails;
 use VRPayment\PluginCore\Customer\Gender;
 use VRPayment\PluginCore\Customer\PersonalDetails;
+use VRPayment\PluginCore\GlobalData\Currency\CurrencyCode;
 use VRPayment\PluginCore\Localization\LocalizedString;
 use VRPayment\PluginCore\Transaction\State as StateEnum;
 use VRPayment\PluginCore\Transaction\Transaction;
@@ -118,7 +119,9 @@ trait TransactionMapperTrait
             $domain->metaData[(string) $key] = (string) $value;
         }
         $domain->customerId = $sdkTransaction->getCustomerId();
-        $domain->currency = $sdkTransaction->getCurrency();
+        $domain->language = $sdkTransaction->getLanguage();
+        $currency = $sdkTransaction->getCurrency();
+        $domain->currency = $currency !== null ? new CurrencyCode($currency) : null;
 
         $domain->authorizedAmount = $sdkTransaction->getAuthorizationAmount();
         $domain->refundedAmount = $sdkTransaction->getRefundedAmount();
