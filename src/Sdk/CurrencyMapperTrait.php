@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace VRPayment\PluginCore\Sdk;
 
 use VRPayment\PluginCore\GlobalData\Currency\Currency;
+use VRPayment\PluginCore\GlobalData\Currency\CurrencyCode;
 use VRPayment\Sdk\Model\RestCurrency as SdkRestCurrency;
 
 /**
@@ -24,7 +25,7 @@ trait CurrencyMapperTrait
     protected function mapToCurrency(SdkRestCurrency $sdkCurrency): Currency
     {
         return new Currency(
-            currencyCode: (string)$sdkCurrency->getCurrencyCode(),
+            currencyCode: new CurrencyCode((string)$sdkCurrency->getCurrencyCode()),
             fractionDigits: (int)$sdkCurrency->getFractionDigits(),
             name: (string)$sdkCurrency->getName(),
             numericCode: (int)$sdkCurrency->getNumericCode(),

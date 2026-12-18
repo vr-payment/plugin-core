@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace VRPayment\PluginCore\Transaction\Invoice;
 
+use VRPayment\PluginCore\SharedKernel\RequestHeaderAwareInterface;
+use VRPayment\PluginCore\SharedKernel\RequestHeaderAwareTrait;
 use VRPayment\PluginCore\Log\DomainLoggerTrait;
 use VRPayment\PluginCore\Log\LogContext;
 use VRPayment\PluginCore\Log\LoggerInterface;
@@ -18,8 +20,9 @@ use VRPayment\PluginCore\Log\LoggerInterface;
  * exceptions that are already domain exceptions.
  */
 #[LogContext(domain: 'invoice')]
-class InvoiceService
+class InvoiceService implements RequestHeaderAwareInterface
 {
+    use RequestHeaderAwareTrait;
     use DomainLoggerTrait;
 
     /**

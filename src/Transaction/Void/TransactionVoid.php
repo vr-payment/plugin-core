@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace VRPayment\PluginCore\Transaction\Void;
 
+use VRPayment\PluginCore\Charge\Attempt\Label;
 use VRPayment\PluginCore\Localization\LocalizedString;
 use VRPayment\PluginCore\SharedKernel\JsonStringableTrait;
 
@@ -21,6 +22,22 @@ class TransactionVoid
      * @var LocalizedString|null The localized failure reason provided by the gateway if the void failed.
      */
     public ?LocalizedString $failureReason = null;
+
+    /**
+     * @var int The void ID.
+     */
+    public int $id;
+
+    /**
+     * @var list<Label> The labels reported for this void, in the order the
+     *      API returned them.
+     */
+    public array $labels = [];
+
+    /**
+     * @var int The ID of the voided transaction.
+     */
+    public int $linkedTransactionId;
 
     /**
      * @var State The state of the void operation.

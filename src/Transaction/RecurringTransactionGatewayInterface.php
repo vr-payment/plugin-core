@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace VRPayment\PluginCore\Transaction;
 
+use VRPayment\PluginCore\SharedKernel\RequestHeaderAwareInterface;
+
 /**
  * Interface RecurringTransactionGatewayInterface
  *
  * Handles the processing of recurring payments (MIT) via the gateway.
  */
-interface RecurringTransactionGatewayInterface
+interface RecurringTransactionGatewayInterface extends RequestHeaderAwareInterface
 {
     /**
      * Processes a recurring payment for an existing transaction.

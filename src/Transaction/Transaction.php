@@ -7,10 +7,12 @@ namespace VRPayment\PluginCore\Transaction;
 use VRPayment\PluginCore\Address\Address;
 use VRPayment\PluginCore\Customer\CompanyDetails;
 use VRPayment\PluginCore\Customer\PersonalDetails;
+use VRPayment\PluginCore\GlobalData\Currency\CurrencyCode;
 use VRPayment\PluginCore\LineItem\LineItem;
 use VRPayment\PluginCore\Localization\LocalizedString;
 use VRPayment\PluginCore\SharedKernel\JsonStringableTrait;
 use VRPayment\PluginCore\Token\Token;
+use VRPayment\PluginCore\Transaction\Exception\TransactionException;
 
 /**
  * Domain object representing a Transaction.
@@ -23,6 +25,11 @@ class Transaction
      * @var int The transaction ID.
      */
     public int $id;
+
+    /**
+     * @var string|null The language the customer sees, as an IETF BCP 47 tag (e.g. 'de-CH').
+     */
+    public ?string $language = null;
 
     /**
      * @var int The space ID.
@@ -46,9 +53,10 @@ class Transaction
     public ?string $customerId = null;
 
     /**
-     * @var string|null The currency code.
+     * @var CurrencyCode|null The currency, or null when the API reported none. Use
+     *      {@see requireCurrency()} where you cannot continue without it.
      */
-    public ?string $currency = null;
+    public ?CurrencyCode $currency = null;
 
     /**
      * @var State The strict state enum.
@@ -160,4 +168,17 @@ class Transaction
      * time — not the shop's current settings.
      */
     public ?TransactionEnvironment $environment = null;
+
+    /**
+     * Returns the currency, for code that cannot continue without it.
+     *
+     * @throws TransactionException If the API reported no currency.
+     */
+    public function requireCurrency(): CurrencyCode
+    {
+        return $this->currency ?? throw new TransactionException(
+            "Transaction {$this->id} reports no currency.",
+            new LocalizedString("The transaction has no currency."),
+        );
+    }
 }

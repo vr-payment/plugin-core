@@ -13,6 +13,7 @@ use VRPayment\PluginCore\Refund\State as PluginCoreRefundState;
 use VRPayment\PluginCore\Token\Version\State as PluginCoreTokenVersionState;
 use VRPayment\PluginCore\Transaction\Completion\State as PluginCoreTransactionCompletionState;
 use VRPayment\PluginCore\Transaction\Invoice\State as PluginCoreTransactionInvoiceState;
+use VRPayment\PluginCore\Transaction\LineItemVersion\State as PluginCoreTransactionLineItemVersionState;
 use VRPayment\PluginCore\Transaction\State as PluginCoreTransactionState;
 use VRPayment\PluginCore\Transaction\Void\State as PluginCoreTransactionVoidState;
 use VRPayment\Sdk\Model\CreationEntityState as SdkCreationEntityState;
@@ -22,6 +23,7 @@ use VRPayment\Sdk\Model\RefundState as SdkRefundState;
 use VRPayment\Sdk\Model\TokenVersionState as SdkTokenVersionState;
 use VRPayment\Sdk\Model\TransactionCompletionState as SdkTransactionCompletionState;
 use VRPayment\Sdk\Model\TransactionInvoiceState as SdkTransactionInvoiceState;
+use VRPayment\Sdk\Model\TransactionLineItemVersionState as SdkTransactionLineItemVersionState;
 use VRPayment\Sdk\Model\TransactionState as SdkTransactionState;
 use VRPayment\Sdk\Model\TransactionVoidState as SdkTransactionVoidState;
 
@@ -70,6 +72,10 @@ class StateSynchronizationTest extends TestCase
             'Transaction Invoice States' => [
                 SdkTransactionInvoiceState::class,
                 PluginCoreTransactionInvoiceState::class,
+            ],
+            'Transaction Line Item Version States' => [
+                SdkTransactionLineItemVersionState::class,
+                PluginCoreTransactionLineItemVersionState::class,
             ],
             'Transaction Void States' => [
                 SdkTransactionVoidState::class,
