@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use VRPayment\PluginCore\Log\LoggerInterface;
 use VRPayment\PluginCore\Sdk\SdkProvider;
+use VRPayment\PluginCore\Sdk\WebServiceAPIV2\ExpressCheckoutGateway;
 use VRPayment\PluginCore\Sdk\WebServiceAPIV2\InvoiceGateway;
 use VRPayment\PluginCore\Sdk\WebServiceAPIV2\RecurringTransactionGateway;
 use VRPayment\PluginCore\Sdk\WebServiceAPIV2\RefundGateway;
@@ -28,6 +29,7 @@ class GatewayWithHeaderTest extends TestCase
     public static function gateways(): array
     {
         return [
+            'express checkout' => [ExpressCheckoutGateway::class],
             'invoice' => [InvoiceGateway::class],
             'recurring transaction' => [RecurringTransactionGateway::class],
             'refund' => [RefundGateway::class],
